@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html.dark body {
+    background-color: #000000;
+    color: #f5f5f5;
+  }
+  html.light body {
+    background-color: #fbfaf8;
+    color: #121212;
+  }
+  body {
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+}
+
+/* Custom scrollbar sobrio de museo */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #333333;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #f0eee9;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: #c5c2ba;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #8e8b83;
+}
+
+/* Animaciones */
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-subtle-pulse {
+  animation: subtlePulse 3s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
