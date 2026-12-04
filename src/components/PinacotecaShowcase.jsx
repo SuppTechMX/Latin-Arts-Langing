@@ -14,6 +14,7 @@ export default function PinacotecaShowcase({
   onRemoveFromCart,
   onSelectArtwork,
   onOpenInquire,
+  onOpenCatalog,
   theme = 'dark'
 }) {
   const containerRef = useRef(null);
@@ -589,7 +590,16 @@ export default function PinacotecaShowcase({
           <div className={`text-center pt-6 pb-2 text-xs font-mono border-t ${isDark ? 'border-white/10 text-museum-400' : 'border-black/10 text-neutral-600'}`}>
             <span>Has explorado toda la selección de la Pinacoteca.</span>
             <div className="pt-3">
-              <a href="#catalogo" className="underline hover:opacity-75">
+              <a 
+                href="#/catalogo" 
+                onClick={(e) => {
+                  if (onOpenCatalog) {
+                    e.preventDefault();
+                    onOpenCatalog();
+                  }
+                }}
+                className="underline hover:opacity-75 cursor-pointer"
+              >
                 Ver Catálogo Razonado Completo →
               </a>
             </div>

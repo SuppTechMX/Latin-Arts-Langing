@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { 
   X, ZoomIn, Eye, ShieldCheck, FileText, 
   MessageSquare, Share2, CheckCircle2, ChevronRight, ShoppingBag, Check 
@@ -13,6 +13,18 @@ export default function ArtworkModal({ artwork, onClose, onOpenInquire, currency
   const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
   const [isZooming, setIsZooming] = useState(false);
   const imageContainerRef = useRef(null);
+
+  // En móvil no mostramos "Ver en Muro", así que si cambia a móvil estando ahí volvemos a inspección
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768 && activeTab === 'room') {
+        setActiveTab('inspection');
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [activeTab]);
 
   const handleMouseMove = (e) => {
     if (!imageContainerRef.current) return;
@@ -35,29 +47,31 @@ export default function ArtworkModal({ artwork, onClose, onOpenInquire, currency
       <div className="relative w-full max-w-6xl bg-museum-950 border border-white/20 shadow-2xl overflow-hidden my-auto flex flex-col max-h-[92vh] text-white">
         
         {/* Barra superior de control */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black/50">
-          <div className="flex items-center gap-3">
-            <span className="text-xs uppercase tracking-widest-plus text-white font-mono">
-              Ficha de Inventario: {artwork.id}
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 border-b border-white/10 bg-black/50 gap-2">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="text-[11px] sm:text-xs uppercase tracking-wider sm:tracking-widest-plus text-white font-mono truncate">
+              Ficha: {artwork.id}
             </span>
-            <span className="text-museum-600">|</span>
-            <span className="text-xs font-mono text-museum-400">
+            <span className="hidden sm:inline text-museum-600">|</span>
+            <span className="hidden sm:inline text-xs font-mono text-museum-400 truncate">
               {artwork.school}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => onOpenInquire(artwork)}
-              className="bg-white hover:bg-museum-200 text-black text-xs tracking-curatorial uppercase font-semibold px-4 py-1.5 transition-all cursor-pointer flex items-center gap-1.5"
+              className="bg-white hover:bg-museum-200 text-black text-[10px] sm:text-xs tracking-wider sm:tracking-curatorial uppercase font-semibold px-3 sm:px-4 py-1.5 transition-all cursor-pointer flex items-center gap-1.5"
             >
               <MessageSquare className="w-3.5 h-3.5" />
-              <span>Inquire / Consultar</span>
+              <span className="sm:hidden">Consultar</span>
+              <span className="hidden sm:inline">Inquire / Consultar</span>
             </button>
 
             <button
               onClick={onClose}
               className="p-1.5 text-museum-400 hover:text-white transition-colors cursor-pointer"
+              aria-label="Cerrar ficha"
             >
               <X className="w-5 h-5" />
             </button>
@@ -65,41 +79,44 @@ export default function ArtworkModal({ artwork, onClose, onOpenInquire, currency
         </div>
 
         {/* Selector de Pestañas Sobrio */}
-        <div className="flex items-center border-b border-white/10 px-6 bg-black/30 text-xs tracking-curatorial uppercase">
+        <div className="flex items-center border-b border-white/10 px-3 sm:px-6 bg-black/30 text-[11px] sm:text-xs tracking-wider sm:tracking-curatorial uppercase overflow-x-auto">
           <button
             onClick={() => setActiveTab('inspection')}
-            className={`py-3.5 px-4 border-b-2 font-medium flex items-center gap-2 transition-all cursor-pointer ${
+            className={`py-3 sm:py-3.5 px-3 sm:px-4 border-b-2 font-medium flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'inspection'
                 ? 'border-white text-white font-semibold'
                 : 'border-transparent text-museum-400 hover:text-white'
             }`}
           >
-            <ZoomIn className="w-4 h-4" />
-            <span>Lupa de Inspección HD</span>
+            <ZoomIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="sm:hidden">Inspección HD</span>
+            <span className="hidden sm:inline">Lupa de Inspección HD</span>
           </button>
 
+          {/* Oculto en móvil porque la vista de muro requiere pantalla amplia */}
           <button
             onClick={() => setActiveTab('room')}
-            className={`py-3.5 px-4 border-b-2 font-medium flex items-center gap-2 transition-all cursor-pointer ${
+            className={`hidden md:flex py-3.5 px-4 border-b-2 font-medium items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'room'
                 ? 'border-white text-white font-semibold'
                 : 'border-transparent text-museum-400 hover:text-white'
             }`}
           >
-            <Eye className="w-4 h-4" />
+            <Eye className="w-4 h-4 shrink-0" />
             <span>Ver en Muro / Proporción</span>
           </button>
 
           <button
             onClick={() => setActiveTab('essay')}
-            className={`py-3.5 px-4 border-b-2 font-medium flex items-center gap-2 transition-all cursor-pointer ${
+            className={`py-3 sm:py-3.5 px-3 sm:px-4 border-b-2 font-medium flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer whitespace-nowrap ${
               activeTab === 'essay'
                 ? 'border-white text-white font-semibold'
                 : 'border-transparent text-museum-400 hover:text-white'
             }`}
           >
-            <FileText className="w-4 h-4" />
-            <span>Texto Crítico & Procedencia</span>
+            <FileText className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+            <span className="sm:hidden">Texto Crítico</span>
+            <span className="hidden sm:inline">Texto Crítico & Procedencia</span>
           </button>
         </div>
 
@@ -107,7 +124,7 @@ export default function ArtworkModal({ artwork, onClose, onOpenInquire, currency
         <div className="overflow-y-auto flex-1">
           {/* TAB 1: LUPA DE INSPECCIÓN */}
           {activeTab === 'inspection' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 lg:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 p-4 sm:p-6 lg:p-8">
               {/* Columna Visual */}
               <div className="lg:col-span-7 flex flex-col items-center">
                 <div 
@@ -115,7 +132,7 @@ export default function ArtworkModal({ artwork, onClose, onOpenInquire, currency
                   onMouseEnter={() => setIsZooming(true)}
                   onMouseLeave={() => setIsZooming(false)}
                   onMouseMove={handleMouseMove}
-                  className="relative w-full aspect-[4/5] max-h-[560px] bg-black flex items-center justify-center overflow-hidden cursor-crosshair border border-white/15 shadow-inner"
+                  className="relative w-full aspect-[4/5] max-h-[380px] sm:max-h-[560px] bg-black flex items-center justify-center overflow-hidden cursor-crosshair border border-white/15 shadow-inner"
                 >
                   <img
                     src={artwork.coverImage}

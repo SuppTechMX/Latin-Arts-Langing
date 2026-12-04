@@ -145,7 +145,7 @@ export default function FirstPersonMuseumHero({ onSelectArtworkForModal, onClose
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
-      className={`relative w-full h-screen min-h-[700px] overflow-hidden bg-[#0a0a0d] text-white select-none ${
+      className={`relative w-full h-full overflow-hidden bg-[#0a0a0d] text-white select-none ${
         isDragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
@@ -411,7 +411,7 @@ export default function FirstPersonMuseumHero({ onSelectArtworkForModal, onClose
       )}
 
       {/* CONTROLES HUD INFERIORES */}
-      <div className="absolute bottom-6 left-6 right-6 z-30 flex flex-col md:flex-row items-center justify-between gap-4 pointer-events-none">
+      <div className="absolute bottom-5 sm:bottom-6 left-6 right-6 z-30 flex flex-col md:flex-row items-center justify-between gap-4 pointer-events-none">
         
         {/* Panel de Botones WASD */}
         <div className="pointer-events-auto flex flex-wrap items-center gap-2 bg-black/85 border border-white/20 p-2 backdrop-blur-md shadow-2xl">
@@ -539,15 +539,6 @@ export default function FirstPersonMuseumHero({ onSelectArtworkForModal, onClose
             </button>
           </div>
         )}
-
-        {/* Saltar al Catálogo */}
-        <a 
-          href="#recorrido-horizontal"
-          className="pointer-events-auto border border-white/30 hover:border-white text-white px-5 py-2.5 text-xs font-mono uppercase tracking-wider bg-black/80 hover:bg-white hover:text-black transition-all flex items-center gap-2"
-        >
-          <span>Descender a las Secciones</span>
-          <ArrowDown className="w-3.5 h-3.5" />
-        </a>
 
       </div>
 

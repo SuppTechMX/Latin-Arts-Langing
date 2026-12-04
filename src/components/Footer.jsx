@@ -1,7 +1,7 @@
 import React from 'react';
 import { GALLERY_INFO } from '../data/artworks';
 
-export default function Footer({ theme = 'dark' }) {
+export default function Footer({ theme = 'dark', onNavigate }) {
   const isDark = theme === 'dark';
 
   return (
@@ -63,11 +63,42 @@ export default function Footer({ theme = 'dark' }) {
             <ul className={`space-y-2 text-xs font-mono uppercase tracking-wider ${
               isDark ? 'text-museum-300' : 'text-neutral-700'
             }`}>
-              <li><a href="#pinacoteca" className="hover:underline">Pinacoteca</a></li>
-              <li><a href="#exposiciones" className="hover:underline">Exposiciones</a></li>
-              <li><a href="#viewing-room" className="hover:underline">Viewing Room VIP</a></li>
-              <li><a href="#peritaje" className="hover:underline">Peritaje CITES</a></li>
-              <li><a href="#catalogo" className="hover:underline">Catálogo Completo</a></li>
+              <li>
+                <a 
+                  href="#pinacoteca" 
+                  onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('landing', '#pinacoteca'); } }}
+                  className="hover:underline"
+                >
+                  Pinacoteca
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#exposiciones" 
+                  onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('landing', '#exposiciones'); } }}
+                  className="hover:underline"
+                >
+                  Exposiciones
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#peritaje" 
+                  onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('landing', '#peritaje'); } }}
+                  className="hover:underline"
+                >
+                  Peritaje CITES
+                </a>
+              </li>
+              <li>
+                <a 
+                  href="#/catalogo" 
+                  onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('catalogo'); } }}
+                  className="hover:underline"
+                >
+                  Catálogo Completo
+                </a>
+              </li>
             </ul>
           </div>
 

@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Search, LayoutGrid, List, Eye, ShoppingBag, Check } from 'lucide-react';
+import { Search, LayoutGrid, List, Eye, ShoppingBag, Check, ArrowLeft } from 'lucide-react';
 import { ARTWORKS_DATA } from '../data/artworks';
 import { formatArtworkPrice } from '../utils/currency';
 
@@ -10,6 +10,7 @@ export default function Catalog({
   cart = [], 
   onAddToCart, 
   onRemoveFromCart,
+  onBackToLanding,
   theme = 'dark'
 }) {
   const isDark = theme === 'dark';
@@ -21,7 +22,7 @@ export default function Catalog({
   const [viewMode, setViewMode] = useState('curatorial');
 
   const categories = ['Todas', 'Pintura', 'Escultura', 'Mobiliario y Artes Decorativas', 'Platería y Joyería'];
-  const centuries = ['Todos', 'Siglo XVII', 'Siglo XVIII', 'Siglo XIX'];
+  const centuries = ['Todos', 'Siglo XX', 'Siglo XXI'];
   const statuses = ['Todos', 'Disponible', 'En Reserva', 'Colección Privada'];
 
   const filteredArtworks = useMemo(() => {
@@ -45,10 +46,24 @@ export default function Catalog({
   return (
     <section 
       id="catalogo" 
-      className={`py-24 max-w-7xl mx-auto px-6 sm:px-8 transition-colors duration-500 ${
+      className={`pt-28 sm:pt-36 pb-24 max-w-7xl mx-auto px-4 sm:px-8 transition-colors duration-500 min-h-screen ${
         isDark ? 'text-white' : 'text-neutral-900'
       }`}
     >
+      {/* Botón Volver a la Galería (Landing) */}
+      {onBackToLanding && (
+        <div className="mb-8">
+          <button
+            onClick={onBackToLanding}
+            className={`inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest transition-colors cursor-pointer ${
+              isDark ? 'text-museum-400 hover:text-white' : 'text-neutral-500 hover:text-black'
+            }`}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Volver a la Galería Principal</span>
+          </button>
+        </div>
+      )}
       
       {/* Encabezado */}
       <div className={`flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b gap-6 ${
@@ -161,9 +176,9 @@ export default function Catalog({
 
       </div>
 
-      {/* Vista de Catálogo en Tarjetas */}
+      {/* Vista de Catálogo en Tarjetas (2 columnas en móvil, 2-3 en tablet/desktop) */}
       {viewMode === 'curatorial' && (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8">
           {filteredArtworks.map((artwork, idx) => {
             const inCart = isItemInCart(artwork.id);
 
@@ -183,7 +198,7 @@ export default function Catalog({
                 {/* Imagen */}
                 <div 
                   onClick={() => onSelectArtwork(artwork)}
-                  className={`relative overflow-hidden aspect-[4/5] flex items-center justify-center p-3 cursor-pointer ${
+                  className={`relative overflow-hidden aspect-[4/5] flex items-center justify-center p-2 sm:p-3 cursor-pointer ${
                     isDark ? 'bg-black' : 'bg-neutral-100'
                   }`}
                 >
@@ -193,8 +208,8 @@ export default function Catalog({
                     className="w-full h-full object-contain filter contrast-[1.05] group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                   />
-                  <div className="absolute top-4 left-4">
-                    <span className={`text-[10px] tracking-widest uppercase px-3 py-1 font-mono border backdrop-blur-md ${
+                  <div className="absolute top-2 left-2 sm:top-4 sm:left-4">
+                    <span className={`text-[8px] sm:text-[10px] tracking-wider sm:tracking-widest uppercase px-1.5 sm:px-3 py-0.5 sm:py-1 font-mono border backdrop-blur-md ${
                       artwork.status === 'Disponible' 
                         ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/30' 
                         : 'bg-amber-950/80 text-amber-300 border-amber-500/30'
@@ -205,30 +220,33 @@ export default function Catalog({
                 </div>
 
                 {/* Ficha */}
-                <div className="p-6 space-y-4 flex-1 flex flex-col justify-between">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-mono tracking-widest uppercase opacity-60 block">
+                <div className="p-3 sm:p-6 space-y-2.5 sm:space-y-4 flex-1 flex flex-col justify-between">
+                  <div 
+                    onClick={() => onSelectArtwork(artwork)}
+                    className="space-y-1 cursor-pointer"
+                  >
+                    <span className="text-[9px] sm:text-[10px] font-mono tracking-wider sm:tracking-widest uppercase opacity-60 block truncate">
                       {artwork.school} · {artwork.century}
                     </span>
-                    <h3 className="font-serif text-xl font-light leading-snug">
+                    <h3 className="font-serif text-sm sm:text-xl font-light leading-snug line-clamp-2">
                       {artwork.title}
                     </h3>
-                    <p className="text-xs font-sans italic opacity-75">
+                    <p className="text-[11px] sm:text-xs font-sans italic opacity-75 truncate">
                       {artwork.artist}
                     </p>
                   </div>
 
-                  <div className={`pt-3 border-t flex items-center justify-between ${
+                  <div className={`pt-2.5 sm:pt-3 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2 ${
                     isDark ? 'border-white/10' : 'border-black/10'
                   }`}>
                     <div>
-                      <span className="text-[10px] font-mono uppercase opacity-50 block">Precio</span>
-                      <span className="font-serif text-base font-light">
+                      <span className="text-[9px] sm:text-[10px] font-mono uppercase opacity-50 block">Precio</span>
+                      <span className="font-serif text-xs sm:text-base font-light">
                         {formatArtworkPrice(artwork.price, currency)}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2">
                       <button
                         onClick={() => {
                           if (inCart) {
@@ -237,19 +255,19 @@ export default function Catalog({
                             onAddToCart(artwork);
                           }
                         }}
-                        className={`p-2 border transition-colors ${
+                        className={`p-1.5 sm:p-2 border transition-colors ${
                           inCart
                             ? 'bg-emerald-950 text-emerald-300 border-emerald-500/50'
                             : isDark ? 'border-white/20 hover:border-white text-white' : 'border-black/20 hover:border-black text-black'
                         }`}
                         title={inCart ? 'En tu colección' : 'Agregar a colección'}
                       >
-                        {inCart ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+                        {inCart ? <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                       </button>
 
                       <button
                         onClick={() => onSelectArtwork(artwork)}
-                        className={`px-3 py-2 text-[10px] font-mono uppercase tracking-wider border transition-colors ${
+                        className={`flex-1 sm:flex-initial px-2.5 sm:px-3 py-1.5 sm:py-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider border transition-colors text-center ${
                           isDark ? 'border-white/20 hover:border-white text-white' : 'border-black/20 hover:border-black text-black'
                         }`}
                       >

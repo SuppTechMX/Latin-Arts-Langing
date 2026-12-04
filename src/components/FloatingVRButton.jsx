@@ -15,8 +15,8 @@ export default function FloatingVRButton({ onOpenVR }) {
 
   return (
     <>
-      {/* Botón Flotante Abajo a la Derecha */}
-      <div className="fixed bottom-6 right-6 z-40 flex items-center">
+      {/* Botón Flotante Abajo a la Derecha (Solo visible en Desktop/Tablet >= md; oculto en móvil) */}
+      <div className="hidden md:flex fixed bottom-6 right-6 z-40 items-center">
         
         {/* Efecto de Pulso de Radar */}
         <span className="absolute -inset-1 rounded-full bg-white/20 animate-ping opacity-60 pointer-events-none" />

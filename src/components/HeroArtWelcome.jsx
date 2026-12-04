@@ -3,33 +3,33 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown, ChevronRight, Eye } from 'lucide-react';
 import { ARTWORKS_DATA } from '../data/artworks';
 
-export default function HeroArtWelcome({ onSelectArtwork, theme = 'dark' }) {
+export default function HeroArtWelcome({ onSelectArtwork, onOpenCatalog, theme = 'dark' }) {
   const isDark = theme === 'dark';
 
   const pieces = [
     {
       ...ARTWORKS_DATA[0],
       spotlight: 'rgba(217, 119, 6, 0.18)',
-      eraLabel: 'Escuela Cuzqueña · Circa 1690',
-      badge: 'Obra Insignia Colección Virreinal'
+      eraLabel: 'Colección Latin Arts · Pieza 01',
+      badge: 'Selección Principal · Galería'
     },
     {
       ...ARTWORKS_DATA[1],
       spotlight: 'rgba(99, 102, 241, 0.16)',
-      eraLabel: 'Escuela Novohispana · Circa 1745',
-      badge: 'Devoción & Mística Novohispana'
+      eraLabel: 'Colección Latin Arts · Pieza 02',
+      badge: 'Obra Destacada de Colección'
     },
     {
       ...ARTWORKS_DATA[2],
       spotlight: 'rgba(234, 179, 8, 0.18)',
-      eraLabel: 'Ruta del Galeón de Manila · Siglo XVII',
-      badge: 'Arte Hispano-Filipino de Ultramar'
+      eraLabel: 'Colección Latin Arts · Pieza 03',
+      badge: 'Curaduría Contemporánea'
     },
     {
       ...ARTWORKS_DATA[3],
       spotlight: 'rgba(16, 185, 129, 0.16)',
-      eraLabel: 'Alta Época Virreinal · Siglo XVIII',
-      badge: 'Maestro Novohispano Certificado'
+      eraLabel: 'Colección Latin Arts · Pieza 04',
+      badge: 'Archivo Histórico Certificado'
     }
   ];
 
@@ -144,7 +144,13 @@ export default function HeroArtWelcome({ onSelectArtwork, theme = 'dark' }) {
               </a>
 
               <a
-                href="#catalogo"
+                href="#/catalogo"
+                onClick={(e) => {
+                  if (onOpenCatalog) {
+                    e.preventDefault();
+                    onOpenCatalog();
+                  }
+                }}
                 className={`border px-7 py-4 text-xs tracking-curatorial uppercase font-medium transition-all duration-300 flex items-center gap-2 cursor-pointer backdrop-blur-md ${
                   isDark
                     ? 'border-white/30 hover:border-white text-white hover:bg-white/10 bg-white/5'
@@ -253,7 +259,13 @@ export default function HeroArtWelcome({ onSelectArtwork, theme = 'dark' }) {
               </a>
 
               <a
-                href="#catalogo"
+                href="#/catalogo"
+                onClick={(e) => {
+                  if (onOpenCatalog) {
+                    e.preventDefault();
+                    onOpenCatalog();
+                  }
+                }}
                 className={`w-full py-3 px-6 border text-xs tracking-curatorial uppercase font-medium flex items-center justify-center gap-2 ${
                   isDark ? 'border-white/20 text-white' : 'border-black/20 text-neutral-900'
                 }`}

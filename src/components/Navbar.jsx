@@ -9,7 +9,9 @@ export default function Navbar({
   cartCount = 0,
   onOpenCart,
   theme = 'dark',
-  onToggleTheme
+  onToggleTheme,
+  currentPage = 'landing',
+  onNavigate
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,12 +39,19 @@ export default function Navbar({
   const isDark = theme === 'dark';
 
   const navLinks = [
-    { label: 'Pinacoteca', href: '#pinacoteca', number: '01' },
-    { label: 'Exposiciones', href: '#exposiciones', number: '02' },
-    { label: 'Viewing Room VIP', href: '#viewing-room', number: '03', isVIP: true },
-    { label: 'Peritaje & Procedencia', href: '#peritaje', number: '04' },
-    { label: 'Catálogo Completo', href: '#catalogo', number: '05' },
+    { label: 'Pinacoteca', href: '#pinacoteca', page: 'landing', number: '01' },
+    { label: 'Exposiciones', href: '#exposiciones', page: 'landing', number: '02' },
+    { label: 'Peritaje & Procedencia', href: '#peritaje', page: 'landing', number: '03' },
+    { label: 'Catálogo Completo', href: '#/catalogo', page: 'catalogo', number: '04' },
   ];
+
+  const handleLinkClick = (e, link) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(link.page, link.page === 'landing' ? link.href : null);
+    }
+    setMobileMenuOpen(false);
+  };
 
   return (
     <>
@@ -58,7 +67,16 @@ export default function Navbar({
         <div className="w-full px-5 sm:px-10 lg:px-14 2xl:px-20 flex items-center justify-between">
           
           {/* Logotipo / Rótulo de Galería */}
-          <a href="#" className="flex flex-col group shrink-0">
+          <a 
+            href="#" 
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('landing');
+              }
+            }}
+            className="flex flex-col group shrink-0"
+          >
             <span className={`font-serif text-xl sm:text-2xl 2xl:text-3xl tracking-[0.22em] font-light uppercase transition-colors ${
               isDark 
                 ? 'text-white group-hover:text-museum-300' 
@@ -77,20 +95,21 @@ export default function Navbar({
           <nav className={`hidden xl:flex items-center space-x-10 2xl:space-x-14 text-xs tracking-curatorial uppercase font-medium transition-colors ${
             isDark ? 'text-museum-300' : 'text-neutral-600'
           }`}>
-            {navLinks.map((link) => (
-              <a 
-                key={link.href}
-                href={link.href} 
-                className={`transition-colors py-1 flex items-center gap-2 ${
-                  isDark ? 'hover:text-white' : 'hover:text-black font-semibold'
-                }`}
-              >
-                {link.isVIP && (
-                  <span className={`w-1.5 h-1.5 rounded-full animate-subtle-pulse ${isDark ? 'bg-white' : 'bg-neutral-900'}`} />
-                )}
-                <span>{link.label}</span>
-              </a>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.page === 'catalogo' && currentPage === 'catalogo';
+              return (
+                <a 
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => handleLinkClick(e, link)}
+                  className={`transition-colors py-1 flex items-center gap-2 relative ${
+                    isDark ? 'hover:text-white' : 'hover:text-black font-semibold'
+                  } ${isActive ? (isDark ? 'text-white border-b border-white' : 'text-black border-b border-black') : ''}`}
+                >
+                  <span>{link.label}</span>
+                </a>
+              );
+            })}
           </nav>
 
           {/* Controles a la Derecha */}
@@ -231,7 +250,7 @@ export default function Navbar({
                 <motion.a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => handleLinkClick(e, link)}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.08 * idx, duration: 0.4 }}

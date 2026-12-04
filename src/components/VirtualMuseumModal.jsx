@@ -47,7 +47,7 @@ export default function VirtualMuseumModal({ isOpen, onClose, onSelectArtworkFor
       </div>
 
       {/* Recorrido Interactivo 3D */}
-      <div className="flex-1 relative w-full h-full">
+      <div className="flex-1 min-h-0 relative w-full overflow-hidden">
         <FirstPersonMuseumHero
           onSelectArtworkForModal={onSelectArtworkForModal}
           onClose={onClose}
